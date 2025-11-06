@@ -1,0 +1,147 @@
+<odoo>
+    <data>
+        <!-- =============================
+             Inherit Sale Order Form View
+             ============================= -->
+        <record id="sale_order_form_inherit_mrp" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit.mrp</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+
+                <!-- Partner Fields Readonly and Options -->
+                <xpath expr="//field[@name='partner_id']" position="attributes">
+                    <attribute name="options">{"no_create": true, "no_edit": true, "no_open": true}</attribute>
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='partner_invoice_id']" position="attributes">
+                    <attribute name="options">{"no_create": true, "no_edit": true, "no_open": true}</attribute>
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='partner_shipping_id']" position="attributes">
+                    <attribute name="options">{"no_create": true, "no_edit": true, "no_open": true}</attribute>
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+                <!-- Payment Term and Analytic Account -->
+                <!-- Order-level fields: header me dikhana -->
+                <xpath expr="//field[@name='payment_term_id']" position="after">
+                    <field name="analytic_account_id"
+                           options="{'no_create': true, 'no_edit': true, 'no_open': true}"
+                           readonly="1"/>
+<!--                    <label for="analytic_tag_ids" string="Analytic Tags" class="o_form_label"/>-->
+<!--                    <field name="analytic_tag_ids"-->
+<!--                           widget="many2many_tags"-->
+<!--                           options="{'no_create': true, 'no_edit': true, 'no_open': true}"-->
+<!--                           readonly="1"/>-->
+                </xpath>
+
+
+                <!-- Other Fields Readonly -->
+                <xpath expr="//field[@name='user_id']" position="attributes">
+                    <attribute name="options">{"no_create": true, "no_edit": true, "no_open": true}</attribute>
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='team_id']" position="attributes">
+                    <attribute name="options">{"no_create": true, "no_edit": true, "no_open": true}</attribute>
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+                <!-- Readonly on other standard fields -->
+                <xpath expr="//field[@name='fiscal_position_id']" position="attributes">
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='invoice_status']" position="attributes">
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='client_order_ref']" position="attributes">
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='tag_ids']" position="attributes">
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='campaign_id']" position="attributes">
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='source_id']" position="attributes">
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='medium_id']" position="attributes">
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='origin']" position="attributes">
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='commitment_date']" position="attributes">
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='picking_policy']" position="attributes">
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+            </field>
+        </record>
+
+        <!-- ====================================
+             Inherit Sale Order Line Tree View
+<!-             ==================================== &ndash;&gt;-->
+        <!--        <record id="sale_order_line_tree_inherit_custom" model="ir.ui.view">-->
+        <!--            <field name="name">sale.order.line.tree.inherit.custom</field>-->
+        <!--            <field name="model">sale.order.line</field>-->
+        <!--            <field name="inherit_id" ref="sale.view_order_line_tree"/>-->
+        <!--            <field name="arch" type="xml">-->
+
+        <!--                &lt;!&ndash; Product and other fields options &ndash;&gt;-->
+        <!--                <xpath expr="//field[@name='product_id']" position="attributes">-->
+        <!--                    <attribute name="options">{"no_create": true, "no_edit": true, "no_open": true}</attribute>-->
+        <!--                </xpath>-->
+
+        <!--                <xpath expr="//field[@name='product_uom']" position="attributes">-->
+        <!--                    <attribute name="options">{"no_create": true, "no_edit": true, "no_open": true}</attribute>-->
+        <!--                </xpath>-->
+
+        <!--                <xpath expr="//field[@name='tax_id']" position="attributes">-->
+        <!--                    <attribute name="options">{"no_create": true, "no_edit": true, "no_open": true}</attribute>-->
+        <!--                </xpath>-->
+
+        <!--                &lt;!&ndash; Replace analytic_tag_ids safely &ndash;&gt;-->
+        <!--                <xpath expr="//field[@name='analytic_tag_ids']" position="replace">-->
+        <!--                    <field name="analytic_tag_ids" options="{'no_create': True, 'no_edit': True, 'no_open': True}"-->
+        <!--                           force_save="1" readonly="1"/>-->
+        <!--                </xpath>-->
+
+        <!--                &lt;!&ndash; Add analytic_account_id after name if available &ndash;&gt;-->
+        <!--                <xpath expr="//field[@name='name']" position="after">-->
+        <!--                    <field name="analytic_account_id" options="{'no_create': True, 'no_edit': True, 'no_open': True}"-->
+        <!--                           force_save="1" readonly="1"/>-->
+        <!--                </xpath>-->
+
+        <!--                &lt;!&ndash; Hide extra fields (only if they exist in parent) &ndash;&gt;-->
+        <!--                <xpath expr="//field[@name='price_total']" position="attributes">-->
+        <!--                    <attribute name="invisible">1</attribute>-->
+        <!--                </xpath>-->
+        <!--                <xpath expr="//field[@name='price_subtotal']" position="attributes">-->
+        <!--                    <attribute name="invisible">1</attribute>-->
+        <!--                </xpath>-->
+        <!--                <xpath expr="//field[@name='order_id']" position="attributes">-->
+        <!--                    <attribute name="invisible">1</attribute>-->
+        <!--                </xpath>-->
+        <!--                <xpath expr="//field[@name='team_id']" position="attributes">-->
+        <!--                    <attribute name="invisible">1</attribute>-->
+        <!--                </xpath>-->
+        <!--                <xpath expr="//field[@name='user_id']" position="attributes">-->
+        <!--                    <attribute name="invisible">1</attribute>-->
+        <!--                </xpath>-->
+        <!--                &lt;!&ndash; Min sale price (check if exists) &ndash;&gt;-->
+        <!--                <xpath expr="//field[@name='price_unit']" position="after">-->
+        <!--                    <field name="min_sale_price" widget="monetary"-->
+        <!--                           options="{'currency_field': 'currency_id', 'field_digits': True}" invisible="1"/>-->
+        <!--                </xpath>-->
+
+        <!--            </field>-->
+        <!--        </record>-->
+    </data>
+</odoo>

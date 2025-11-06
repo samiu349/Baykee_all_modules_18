@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="update_employee_form_new" model="ir.ui.view">
+            <field name="name">update.employee.form.new</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+
+                <!-- Insert new field after work_email -->
+                <field name="work_email" position="after">
+                    <field name="emp_address"/>
+                </field>
+
+            </field>
+        </record>
+    </data>
+</odoo>
